@@ -1,0 +1,12 @@
+{
+  "macro": {"gender": 1, "age": 0.4, "muscle": 0.35, "weight": 0.35, "height": 0.7, "proportions": 0.7,
+            "african": 0.1, "asian": 0.7, "caucasian": 0.2},
+  "targets": {"head/head-oval": 0.4, "cheek/l-cheek-bones-incr": 0.35, "cheek/r-cheek-bones-incr": 0.35,
+              "chin/chin-width-decr": 0.25, "chin/chin-prominent-decr": 0.15,
+              "nose/nose-flaring-decr": 0.2, "nose/nose-point-width-decr": 0.15,
+              "mouth/mouth-upperlip-volume-decr": 0.15, "mouth/mouth-lowerlip-volume-decr": 0.1,
+              "neck/neck-scale-horiz-decr": 0.3, "neck/neck-scale-depth-decr": 0.25},
+  "girth": {"thigh": 0.9, "calf": 0.88, "hand": 0.92, "index_01": 0.92, "middle_01": 0.92, "ring_01": 0.92,
+            "pinky_01": 0.92, "index_02": 0.92, "middle_02": 0.92, "ring_02": 0.92, "pinky_02": 0.92},
+  "grey": 150
+}
