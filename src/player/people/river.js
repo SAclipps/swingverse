@@ -38,8 +38,14 @@ const curve = knots => a => {
   }
   return knots.at(-1)[1]
 }
-// Straight hairline, slightly high forehead
-const hairline = curve([[0,22],[.5,18],[.9,8],[1.15,-2],[1.3,-12],[1.45,-8],[1.7,-4],[2.1,-16],[2.5,-38],[PI,-46]])
+// Straight hairline, high forehead - pulled back (front at 35° like Nia/Kai)
+const hairline = curve([[0,35],[.5,31],[.9,20],[1.15,10],[1.3,4],[1.45,6],[1.7,2],[2.1,-8],[2.5,-28],[PI,-40]])
+
+// How far above the hairline a point lies, in degrees.
+const grownAt = ({x,y,z}) => {
+  const a = Math.atan2(x,z+6), r = Math.hypot(x,y-1634,z+6)
+  return Math.asin((y-1634)/r)/deg - hairline(a)
+}
 
 function hair(table) {
   const {put, panel, cord} = table
@@ -56,19 +62,27 @@ function hair(table) {
     return put(h,'head',v < .2 ? scalp : dark,COIL,[7*u,v],[0,.1+.1*v])
   },{closed:true})
 
-  // Long straight hair, blunt ends, slight inward curve at bottom
+  // Long straight hair, blunt ends, swept back away from face
   for (let k = 0; k < 220; k++) {
     const a = (random()-.5)*2*PI
-    const e = hairline(a) + (random()-.2)*10*deg
+    const e = hairline(a) + 3*deg + random()*8*deg // well behind hairline
+    if (e <= hairline(a)) continue
     const d = at(a,e)
     const base = head.surface(d, 2+1.5*random())
     const len = 35 + 25*random() // long hair
     const points = [base]
     for (let i = 1; i <= 16; i++) {
       const t = i/16
-      const inward = -8 * Math.pow(t, 1.5) // curves inward toward back
-      points.push(base.clone().add(V(0, -len*t + inward, 2*t)))
+      const inward = -6 * Math.pow(t, 1.5) // curves inward toward back
+      const back = -4 * t // sweeps back away from face
+      points.push(base.clone().add(V(0, -len*t + inward, back*t)))
     }
+    // Verify all points stay behind hairline
+    let ok = true
+    for (const pt of points) {
+      if (grownAt(pt) < -2) { ok = false; break }
+    }
+    if (!ok) continue
     // Color gradient: darker at roots, lighter at ends
     const rootCol = random() < .3 ? ink : random() < .6 ? root : dark
     const endCol = random() < .4 ? hairEnd : mid
@@ -89,18 +103,25 @@ function hair(table) {
     }
   }
 
-  // Face-framing strands (longer in front)
+  // Face-framing strands (swept back along temples, behind hairline)
   for (let s of [-1,1]) for (let k = 0; k < 12; k++) {
-    const a = s*(.5 + random()*.4)
-    const e = mix(20, -10, random())*deg
+    const a = s*(1.0 + random()*.3) // temple area
+    const e = hairline(a) + 3*deg + random()*6*deg // behind hairline
+    if (e <= hairline(a)) continue
     const d = at(a,e)
     const base = onSkin(d, 2.5)
-    const len = 40 + 15*random()
+    const len = 30 + 10*random()
     const points = [base]
     for (let i = 1; i <= 12; i++) {
       const t = i/12
-      points.push(base.clone().add(V(s*2*t, -len*t, 3*t)))
+      points.push(base.clone().add(V(s*1.2*t, -len*t*0.5, -3*t))) // sweeps back
     }
+    // Verify behind hairline
+    let ok = true
+    for (const pt of points) {
+      if (grownAt(pt) < -2) { ok = false; break }
+    }
+    if (!ok) continue
     const rootCol = random() < .5 ? root : dark
     cord(points, [1.5,1.3,1.0,.7,.4], 'head', (p,v)=>blend(rootCol, hairEnd, v), COIL, {n:4, flat:.8, extra:(p,v)=>[0,.2*v]})
   }

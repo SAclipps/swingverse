@@ -21,6 +21,13 @@ function face(p, n, weights) {
   p.z = mix(p.z,dome,eye)
   n.lerp(V(Math.sign(x)*(.18+.032*ex),.043*ey,1).normalize(),eye).normalize()
   if(eye>.3){ weights.length = 0; weights.push('head',1) }
+  // Chin/jaw: tuck throat under jaw, narrow base (like Tam/Nia)
+  const throat = smooth(1506,1488,y)
+  p.z = mix(p.z,min(p.z,10+.2*(p.z-10)),throat)
+  p.x *= 1-.2*throat
+  const base = smooth(1492,1465,y)
+  p.x *= 1-.12*base
+  p.z = mix(p.z,-8+.8*(p.z+8),base)
 }
 
 function shaped(table) {

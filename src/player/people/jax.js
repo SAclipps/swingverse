@@ -39,8 +39,14 @@ const curve = knots => a => {
   }
   return knots.at(-1)[1]
 }
-// Hairline for fade: high on sides, lower on top
-const hairline = curve([[0,38],[.5,35],[.9,25],[1.15,10],[1.3,0],[1.45,8],[1.7,12],[2.1,-4],[2.5,-24],[PI,-36]])
+// Hairline for fade: high on sides, pulled back on top (front at 35° like Nia/Kai)
+const hairline = curve([[0,35],[.5,32],[.9,22],[1.15,12],[1.3,8],[1.45,10],[1.7,8],[2.1,0],[2.5,-18],[PI,-30]])
+
+// How far above the hairline a point lies, in degrees.
+const grownAt = ({x,y,z}) => {
+  const a = Math.atan2(x,z+2), r = Math.hypot(x,y-1630,z+2)
+  return Math.asin((y-1630)/r)/deg - hairline(a)
+}
 
 function hair(table) {
   const {put, panel, cord} = table
@@ -60,17 +66,20 @@ function hair(table) {
     return put(h,'head',col,COIL,[8*u,v],[0,0])
   },{closed:true})
 
-  // Short twisted locs on top (front to crown)
+  // Short twisted locs on top (pulled back from hairline toward crown)
   for (let k = 0; k < 45; k++) {
-    const a = (random()-.35)*1.8 - .2
-    if (abs(a) > 1.2) continue
-    const from = at(a, hairline(a)+(random()-.5)*3*deg)
-    const endDir = at(a, -15*deg)
+    const a = (random()-.4)*1.6 - .3
+    if (abs(a) > 1.1) continue
+    // Start well behind hairline, only on top/back
+    const startElev = hairline(a) + 5*deg + random()*5*deg
+    if (startElev < hairline(a) + 2*deg) continue // ensure behind hairline
+    const from = at(a, startElev)
+    const endDir = at(a, -35*deg) // pulled further back
     const points = []
     for (let i = 0; i <= 18; i++) {
       const t = i/18
       const d = V().lerpVectors(from, endDir, t).normalize()
-      points.push(head.surface(d, mix(7, 3.5, t) + 1.5*sin(PI*t)))
+      points.push(head.surface(d, mix(6, 3, t) + 1.2*sin(PI*t)))
     }
     const twist = random()*TAU
     const radius = 2.8 + .8*random()
