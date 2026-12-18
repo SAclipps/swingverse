@@ -1,13 +1,14 @@
 // How the player looks, in three short ids: who plays, the outfit and the
 // rope color. Each race attempt and play session record carries them, and
 // nothing else about the character. The Worker accepts only these ids.
+import { people } from '../player/people/index.js'
 import { outfits } from '../player/wardrobe.js'
 import { webs } from './fiber/webs.js'
 
-// The people's ids, as a plain list the Worker can read without the people
-// themselves (a test keeps it equal to people/index.js).
+// The ids the Worker accepts, each read from the module that defines it, so
+// a new person, outfit or rope color is known the moment it is added.
 export const looks = {
-  person:['rook','tam','nia','kai'],
+  person:people.map(p=>p.id),
   outfit:outfits.map(set=>set.id),
   rope:webs.map(r=>r.id),
 }
