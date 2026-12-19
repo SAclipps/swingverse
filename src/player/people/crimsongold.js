@@ -1,5 +1,6 @@
 // Crimson Gold: deep crimson mask, black eye rims and warm gold-white lenses, with a darker webbed texture across the face.
 import {V, abs, max, min, mix, smooth} from '../atelier.js'
+import { print } from '../prints/venom.js'
 
 const mask = 0x3a0814
 
@@ -80,4 +81,4 @@ vec3 portrait(vec3 c,vec2 p,float lamp,float sky){
 }
 `
 
-export const look = {face, hair, skin: mask, shade, portrait, height: 1.005, accent: 0xffb347}
+export const look = {face, hair, skin: mask, shade, portrait, height: 1.005, accent: 0xffb347, print}

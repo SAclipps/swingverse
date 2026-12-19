@@ -32,7 +32,9 @@ function assemble(asset, uniforms, look) {
   style(table)
   shoes(table)
   table.wear(NONE)
-  const actor = table.finish(layers(uniforms, look.portrait, look.accent))
+  // Use character-specific print function, or default Rook print
+  const printFn = look.print ?? print
+  const actor = table.finish(layers(uniforms, look.portrait, look.accent, printFn))
   if (look.accent) accent(actor, look.accent)
   cavities(actor.geometry)
   actor.castShadow = true

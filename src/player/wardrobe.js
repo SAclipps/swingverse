@@ -19,10 +19,13 @@ export const outfits = [
   {id:'tide', name:'Tide', jacket:0x1f6478, lining:0xffc48e, trousers:0x28304a, shoes:0xffb27a},
   {id:'moss', name:'Moss', jacket:0x5a6e36, lining:0xff6f9a, trousers:0x3a3430, shoes:0xff7aa0},
   {id:'chalk', name:'Chalk', jacket:0xd6cdc8, lining:0x9a5cff, trousers:0x252a48, shoes:0x9a6cff},
-  {id:'ember', name:'Ember', jacket:0xa4502a, lining:0xffb238, trousers:0x2b2433, shoes:0xffb238, unlock:'finish'},
+  {id:'ember', name:'Ember', jacket:0xa4502a, lining:0xffb238, trousers:0x2b2433, shoes:0xffb238},
   {id:'clay', name:'Clay', jacket:0x8b7355, lining:0xe8c5a0, trousers:0x4a3f35, shoes:0xd4a574},
   {id:'mist', name:'Mist', jacket:0x5a6d7a, lining:0xb8d0e8, trousers:0x354450, shoes:0x8ab8d0},
-  {id:'gold', name:'Gold', jacket:0xc7861a, lining:0x3a1838, trousers:0x1f2038, shoes:0xe9a52a, unlock:'gold'},
+  {id:'gold', name:'Gold', jacket:0xc7861a, lining:0x3a1838, trousers:0x1f2038, shoes:0xe9a52a},
+  // Spider-themed outfits for mask characters
+  {id:'arachnid', name:'Arachnid', jacket:0x0a0a12, lining:0xff1a1a, trousers:0x15151a, shoes:0xff1a1a},
+  {id:'venom', name:'Venom', jacket:0x3a0814, lining:0xffb347, trousers:0x1a0408, shoes:0xffb347},
 ]
 export const dusk = outfits[0]
 export const outfit = id => outfits.find(o=>o.id === id)

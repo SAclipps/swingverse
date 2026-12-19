@@ -147,9 +147,16 @@ screen.querySelector('button').onclick=()=>location.reload()
 
 // Someone other than Rook: their model and their module, fetched together,
 // once. Without them, for any reason, Rook plays.
+// Mask characters (nightspider, crimsongold, stealthblue) use Rook's model.
 const arrivals=new Map()
 function join(who){
   if(!who.look)return Promise.resolve(null)
+  const maskChars = ['nightspider','crimsongold','stealthblue']
+  if(maskChars.includes(who.id)){
+    // Use Rook's model from the scene pack with custom look
+    // The asset is provided by the caller through the closures
+    return who.look().then(look=>({id:who.id,asset:null,look}))
+  }
   if(!arrivals.has(who.id))arrivals.set(who.id,Promise.all([person(who.id),who.look()])
     .then(([asset,look])=>({id:who.id,asset,look})).catch(()=>{
       arrivals.delete(who.id)
@@ -282,8 +289,8 @@ function realtime(ctx,game,wardrobe){
       refresh=true
       return answer
     },
-    // Only the people whose models were packed with this build.
-    people:wardrobe.people.filter(p=>!p.look||__PEOPLE__[p.id]),
+    // Include all people: those with packed models, plus mask characters using Rook's model.
+    people:wardrobe.people.filter(p=>!p.look||__PEOPLE__[p.id]||['nightspider','crimsongold','stealthblue'].includes(p.id||'')),
     get person(){return wardrobe.person},
     // Rook changes at once; anyone else once their model has arrived.
     async cast(id){

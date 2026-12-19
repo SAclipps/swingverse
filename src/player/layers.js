@@ -6,13 +6,17 @@ import {shadowCode} from '../render/shadows.js'
 // A person other than Rook brings their own painted face (features.js).
 // `accent`, for a person other than Rook, recolours the turquoise of the
 // back print as their own colour, keeping its light and dark.
-export function layers(uniforms, portrait = features, accent = null) {
+// `printFn` provides a custom back print texture (default is Rook's bird).
+export function layers(uniforms, portrait = features, accent = null, printFn = () => {}) {
   const defines = {}
   if(uniforms.lightCount) defines.CITY_LIGHTS=1
   if(uniforms.panelCast) defines.PANELS=1
   if(uniforms.solar_low?.value) defines.SINGLE_SAMPLE=1
+  // Create the print texture from the provided function
+  const artTexture = printFn()
+  const customUniforms = {...uniforms, art: {value: artTexture}}
   return new T.ShaderMaterial({
-    name:'Silk & ink', uniforms, side:T.DoubleSide, defines,
+    name:'Silk & ink', uniforms: customUniforms, side:T.DoubleSide, defines,
     vertexShader:vertex,
     fragmentShader:(portrait === features ? fragment : fragment.replace(features,()=>portrait)).replace(printed,()=>accent ? recolour(accent) : printed).replace('/* key shadow */',uniforms.solar_active ? shadowCode :
        'float sunlit(vec3 p,vec3 n,out float sky) {sky=1.;return 1.;}')
@@ -26,7 +30,7 @@ const recolour = hex => {
       dye=mix(dye,mix(design.rgb,own,smoothstep(.12,.4,min(design.g,design.b)-design.r)),pigment);}`
 }
 
-// Use the same moving curls, hem, cords and hood for both passes.
+// Use the same moving curls, hem and cords for both passes.
 export function depth(uniforms) {
   return new T.ShaderMaterial({
     name:'Rook silhouette', side:T.DoubleSide, uniforms, colorWrite:false,

@@ -1,5 +1,6 @@
 // Night Spider: black mask, red-rimmed white eye lenses, faint blue web pattern.
 import {V, abs, max, min, mix, smooth} from '../atelier.js'
+import { print } from '../prints/arachnid.js'
 
 const mask = 0x090a14
 
@@ -81,4 +82,4 @@ vec3 portrait(vec3 c,vec2 p,float lamp,float sky){
 }
 `
 
-export const look = {face, hair, skin: mask, shade, portrait, height: .99, accent: 0xff3048}
+export const look = {face, hair, skin: mask, shade, portrait, height: .99, accent: 0xff3048, print}
