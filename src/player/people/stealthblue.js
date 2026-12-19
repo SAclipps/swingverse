@@ -47,6 +47,11 @@ const portrait = /* glsl */`
 float lineAA(float dist,float radius,float aa){
   return ss(radius+aa,radius-aa,abs(dist))*sat(radius/aa*1.4);
 }
+float flick(vec2 p,vec2 a,vec2 b,float w,float aa){
+  vec2 ab=b-a;
+  float u=sat(dot(p-a,ab)/dot(ab,ab));
+  return lineAA(length(p-a-ab*u),w*(1.-.85*u),aa);
+}
 vec3 portrait(vec3 c,vec2 p,float lamp,float sky){
   float x=abs(p.x), y=p.y;
   float aa=clamp(.45*max(fwidth(p.x),fwidth(p.y)),.075,5.);
